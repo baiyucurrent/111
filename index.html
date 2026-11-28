@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+        <link href="styles.css" rel="stylesheet">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>OceanCurrent's Homepage</title>
+        <script>
+            document.addEventListener('DOMContentLoaded',()=>{
+                const text = 'Here\'s OceanCurrent, a programming beginner, nice to meet you.';
+                const element = document.querySelector("#typewriter-text");
+                let index = 0;
+
+                function typewriter(){
+                    if (index < text.length){
+                        element.innerHTML += text.charAt(index);
+                        index++;
+
+                        setTimeout(typewriter,100);
+                    }
+                    else{
+                        setTimeout(()=>{
+                            element.innerHTML = '';
+                            index = 0;
+                            typewriter();
+                        },2000);
+                    }
+                }
+
+                typewriter();
+
+                const hour = new Date().getHours();
+                const greetingElement = document.getElementById('greeting');
+                let message = "";
+
+                if (hour < 12) {
+                    message = "Good Morning!";
+                } else if (hour < 18) {
+                    message = "Good Afternoon!";
+                } else {
+                    message = "Good Evening!";
+                }
+
+                // 加上名字
+                greetingElement.innerHTML = message + " Explore more about me below:";
+            });
+
+        </script>
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
+            <a class="navbar-brand" href="index.html">OceanCurrent's Site</a>
+            <div class="navbar-nav">
+                <a class="nav-link" href="information.html">About me</a>
+                <a class="nav-link" href="anime.html">Anime Comments</a>
+                <a class="nav-link" href="my_friends_work.html">My friend's work</a>
+            </div>
+        </nav>
+
+        <div class='container mt-5'>
+            <div class='jumbotron text-center'>
+                <h1 class='display-4'>Welcome to OceanCurrent's Homepage!</h1>
+                <p class='lead' id='typewriter-text'></p>
+                <hr class='my-4'>
+
+                <img class='img-fluid rounded-circle mb-4' src="635a7476676260ac2981de9684846ff5.jpg" alt="my photo" style='max-width: 200px;'>
+
+                <p id='greeting'></p>
+                <a class='btn btn-primary btn-lg' href="information.html">Learn more</a>
+            </div>
+        </div>
+
+        <footer>
+            <p class='text-center mt-4 mb-4'>Copyright&#9400; for OceanCurrent</p>
+        </footer>
+    </body>
+</html>

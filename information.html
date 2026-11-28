@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+        <link href="styles.css" rel="stylesheet">
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+            const btn = document.getElementById('copy-btn');
+            const email = document.getElementById('email-text').innerText;// 你的邮箱
+            const status = document.getElementById('copy-status');
+
+            btn.addEventListener('click', () => {
+                // 使用现代浏览器的剪贴板 API
+                navigator.clipboard.writeText(email).then(() => {
+                    // 成功后的反馈
+                    status.innerHTML = "Copied!";
+
+                    // 2秒后清除提示 (你刚学的防抖逻辑的简化版)
+                    setTimeout(() => {
+                        status.innerHTML = "";
+                    }, 2000);
+                });
+            });
+        });
+        </script>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>OceanCurrent's Homepage</title>
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
+            <a class="navbar-brand" href="index.html">OceanCurrent's Site</a>
+            <div class="navbar-nav">
+                <a class="nav-link active" href="information.html">About me</a>
+                <a class="nav-link" href="anime.html">Anime Comments</a>
+                <a class="nav-link" href="my_friends_work.html">My Friend's Work</a>
+            </div>
+        </nav>
+
+        <div class='container mt-5'>
+            <div class='jumbotron'>
+                <h1 class="text-center mb-4">About Me</h1>
+
+                <div class="row">
+
+                    <div class="col-md-6">
+                        <h4>Basic Info</h4>
+                        <ul class="list-group">
+                            <li class="list-group-item"><strong>School:</strong> Xiamen University</li>
+                            <li class="list-group-item"><strong>Major:</strong> Information and Computational Science</li>
+                            <li class="list-group-item"><strong>Tech Stack:</strong> C/C++, Python, JS</li>
+                        </ul>
+                    </div>
+
+                    <div class="col-md-6">
+                        <h4>Achievements</h4>
+                        <table class="table table-bordered table-hover bg-white text-center">
+                            <thead class="thead-light">
+                                <tr><th>Exam</th><th>Grade</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Gaokao</td><td>XXX</td></tr>
+                                <tr><td>CET-4</td><td>XXX</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+                <p>
+                    Contact me:
+                    <span id="email-text" style="display:none">muxiaocun@stu.xmu.edu.cn</span>
+                    <button id="copy-btn" class="btn btn-sm btn-outline-primary">
+                        Copy Email
+                    </button>
+                    <span id="copy-status" class="text-success ml-2"></span>
+                </p>
+
+            </div>
+        </div>
+
+        <footer>
+            <p class='text-center mt-4 mb-4'>Copyright&#9400; for OceanCurrent</p>
+        </footer>
+    </body>
+</html>

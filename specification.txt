@@ -1,0 +1,24 @@
+HTML Tags Used:
+1. <nav>
+2. <a>
+3. <div>
+4. <h1>
+5. <p>
+6. <img>
+7. <script>
+8. <footer>
+9. <button>
+10. <ul>
+
+CSS Properties Used:
+1. background-image
+2. background-size
+3. background-position
+4. background-color
+5. backdrop-filter
+
+JavaScript Usage:
+I used JavaScript to create a typewriter effect that gradually types out a welcome message on the index page, and a time-based greeting that changes based on the current hour.
+
+Bootstrap Usage:
+I integrated Bootstrap's navbar, cards, grid system, and utility classes to ensure a clean, responsive layout across devices without writing custom CSS for every component.
